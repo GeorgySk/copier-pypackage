@@ -1034,6 +1034,11 @@ def poetry_features(devcontainer: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def has_github_cli(devcontainer: dict[str, Any]) -> bool:
+    features = devcontainer.get("features", {})
+    return any("/github-cli:" in feature for feature in features)
+
+
 def assert_devcontainer_runs_compose(project: Path) -> None:
     """The dev container runs the compose service: one environment."""
     devcontainer_dir = project / ".devcontainer"
@@ -1073,11 +1078,13 @@ def test_devcontainer_environment(
         use_devcontainer=use_devcontainer,
     )
 
+    config = load_json(project / ".devcontainer" / "devcontainer.json")
+    # gh is only useful with GitHub (GitLab has glab).
+    assert has_github_cli(config) == (ci_provider in {"github", "both"})
     if use_docker_compose:
         assert_devcontainer_runs_compose(project)
         return
     # Without Docker Compose the dev container is the only definition.
-    config = load_json(project / ".devcontainer" / "devcontainer.json")
     assert config["image"] == f"python:{DEFAULTS['python_version']}-bookworm"
     (poetry_feature,) = poetry_features(config)
     assert poetry_feature["version"] == DEFAULTS["poetry_version"]
@@ -1085,6 +1092,8 @@ def test_devcontainer_environment(
 
 def test_root_devcontainer_runs_compose() -> None:
     assert_devcontainer_runs_compose(REPO_ROOT)
+    config = load_json(REPO_ROOT / ".devcontainer" / "devcontainer.json")
+    assert has_github_cli(config)
 
 
 @pytest.mark.parametrize("use_docker_compose", BOOLS)

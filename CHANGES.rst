@@ -8,6 +8,13 @@ and this project adheres to `Semantic Versioning <https://semver.org/>`_.
 Unreleased
 ----------
 
+Added
+~~~~~
+
+- The dev container installs the GitHub CLI (``gh``) when ``ci_provider`` is
+  ``github`` or ``both``, and so does the template's own dev container. Run
+  ``gh auth login`` in the container to use it.
+
 0.31.0 (2026-11-28)
 ------------------------------
 

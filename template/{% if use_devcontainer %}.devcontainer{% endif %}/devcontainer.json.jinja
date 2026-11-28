@@ -6,12 +6,18 @@
   "overrideCommand": true,
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {}
+{%- if ci_provider in ['github', 'both'] %},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+{%- endif %}
   },
   "workspaceFolder": "/opt/{{ project_slug }}",
 {%- else %}
   "image": "python:{{ python_version }}-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {},
+{%- if ci_provider in ['github', 'both'] %}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+{%- endif %}
     "ghcr.io/devcontainers-extra/features/poetry:2": {
       "version": "{{ poetry_version }}"
     }
