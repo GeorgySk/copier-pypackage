@@ -4,7 +4,8 @@
   "service": "copier-pypackage",
   "overrideCommand": true,
   "features": {
-    "ghcr.io/devcontainers/features/common-utils:2": {}
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "workspaceFolder": "/opt/copier-pypackage",
   "onCreateCommand": "bash /opt/copier-pypackage/.devcontainer/setup_user.sh",
