@@ -8,6 +8,9 @@ and this project adheres to `Semantic Versioning <https://semver.org/>`_.
 Unreleased
 ----------
 
+0.31.1 (2026-11-30)
+------------------------------
+
 Added
 ~~~~~
 
