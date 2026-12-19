@@ -17,16 +17,16 @@ dependencies = [
 ]
 
 [tool.poetry.group.dev.dependencies]
-bump-my-version = "^1.8.1"
+bump-my-version = "^1.8.8"
 pytest = "^9.2.0"
 # fixed for easier way to reproduce across various machines
-hypothesis = "^6.168.5"
-check-jsonschema = "^0.39.0"
+hypothesis = "^6.177.0"
+check-jsonschema = "^0.40.0"
 actionlint-py = "^1.7.12.25"
-pyyaml = "^6.0.3"
+pyyaml = "^6.0.5"
 # keep in sync with the ruff pin in template-dependencies/pyproject.toml
-ruff = "0.17.4"
-mypy = "^2.4.1"
+ruff = "0.17.7"
+mypy = "^2.5.0"
 types-pyyaml = "^6.0.12"
 
 # Same rules as the generated project's [tool.ruff]
