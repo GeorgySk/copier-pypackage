@@ -398,6 +398,24 @@ def test_config_files_parse(
             loader(path)
 
 
+@cli_choices
+def test_pytest_runs_package_doctests(
+    baked: Baked, tmp_path: Path, use_cli: bool
+) -> None:
+    """A wrong example in a regular module must fail a plain pytest run."""
+    source = baked(use_cli=use_cli)
+    project = shutil.copytree(source, tmp_path / source.name)
+    module = project / project.name / "arithmetic.py"
+    module.write_text('"""\n>>> 2 + 2\n5\n"""\n')
+
+    result = run_isolated([sys.executable, "-m", "pytest"], cwd=project)
+
+    assert result.returncode == pytest.ExitCode.TESTS_FAILED, (
+        result.stdout + result.stderr
+    )
+    assert module.name in result.stdout
+
+
 @choices
 def test_bumpversion(
     baked: Baked,
