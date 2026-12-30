@@ -8,6 +8,12 @@ and this project adheres to `Semantic Versioning <https://semver.org/>`_.
 Unreleased
 ----------
 
+Added
+~~~~~
+
+- Pytest now runs examples in Python docstrings by default in generated
+  projects and in the template repository (``--doctest-modules``).
+
 0.31.1 (2026-11-30)
 ------------------------------
 
